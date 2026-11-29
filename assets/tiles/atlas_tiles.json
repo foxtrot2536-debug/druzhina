@@ -1,0 +1,23 @@
+{
+ "tile_w": 64,
+ "tile_h": 32,
+ "cols": 8,
+ "tiles": {
+  "grass": 0,
+  "grass_dry": 1,
+  "dirt": 2,
+  "cobble": 3,
+  "wood_floor": 4,
+  "water0": 5,
+  "water1": 6,
+  "bank": 7,
+  "wheat": 8,
+  "straw": 9,
+  "ash": 10,
+  "snow": 11,
+  "church_floor": 12,
+  "bridge": 13,
+  "path": 14,
+  "market": 15
+ }
+}

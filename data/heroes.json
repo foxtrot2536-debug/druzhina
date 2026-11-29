@@ -1,0 +1,20 @@
+{
+  "heroes": [
+    {"id": "volodymyr", "name": "Volodymyr le Rouge", "role": "Chef / tank", "color": [200, 60, 50],
+     "stats": {"pv": 10, "vit": 5, "prec": 6, "perc": 6, "def": 8, "chg": 8},
+     "weapon_id": "sword", "shield": true, "atlas_row": 0, "gait_fps": 6.0,
+     "ability": "war_cry", "ability_name": "Cri de guerre", "ability_desc": "+2 PREC aux allies proches, 10 s"},
+    {"id": "rostislav", "name": "Rostislav", "role": "Assaut de melee", "color": [60, 160, 70],
+     "stats": {"pv": 9, "vit": 7, "prec": 7, "perc": 5, "def": 6, "chg": 6},
+     "weapon_id": "poleaxe", "shield": false, "atlas_row": 8, "gait_fps": 5.0,
+     "ability": "charge", "ability_name": "Charge furieuse", "ability_desc": "Charge en ligne, degats de zone a l'arrivee"},
+    {"id": "sviatoslav", "name": "Sviatoslav", "role": "Archer / eclaireur", "color": [200, 150, 70],
+     "stats": {"pv": 6, "vit": 8, "prec": 9, "perc": 10, "def": 3, "chg": 5},
+     "weapon_id": "bow", "shield": false, "atlas_row": 16, "gait_fps": 7.0,
+     "ability": "hawk_eye", "ability_name": "Oeil de faucon", "ability_desc": "Revele une zone, +3 PREC, 10 s"},
+    {"id": "dobrogost", "name": "Dobrogost", "role": "Arbaletrier / soutien", "color": [70, 110, 220],
+     "stats": {"pv": 8, "vit": 5, "prec": 8, "perc": 7, "def": 6, "chg": 9},
+     "weapon_id": "crossbow", "shield": false, "atlas_row": 24, "gait_fps": 4.0,
+     "ability": "breach_shot", "ability_name": "Tir de breche", "ability_desc": "Prochain tir : ignore 50% DEF et ralentit"}
+  ]
+}

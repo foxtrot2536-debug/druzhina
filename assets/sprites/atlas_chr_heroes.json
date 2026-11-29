@@ -1,0 +1,35 @@
+{
+ "cell_w": 24,
+ "cell_h": 32,
+ "stride_x": 25,
+ "stride_y": 33,
+ "dirs": [
+  "s",
+  "sw",
+  "w",
+  "nw",
+  "n",
+  "ne",
+  "e",
+  "se"
+ ],
+ "frames": [
+  "idle0",
+  "idle1",
+  "walk0",
+  "walk1",
+  "walk2",
+  "walk3",
+  "atk0",
+  "atk1",
+  "atk2",
+  "death0",
+  "death1"
+ ],
+ "rows": {
+  "volodymyr": 0,
+  "rostislav": 8,
+  "sviatoslav": 16,
+  "dobrogost": 24
+ }
+}

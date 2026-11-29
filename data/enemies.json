@@ -1,0 +1,13 @@
+{
+  "enemies": [
+    {"id": "garde_souzdal", "name": "Garde de Souzdal", "color": [150, 160, 190],
+     "stats": {"pv": 7, "vit": 4, "prec": 5, "perc": 8, "def": 6, "chg": 6},
+     "weapon_id": "axe", "shield": true, "atlas_row": 0, "gait_fps": 5.0, "ai": "patrol"},
+    {"id": "druzhinnik", "name": "Druzhinnik de Souzdal", "color": [90, 120, 190],
+     "stats": {"pv": 9, "vit": 5, "prec": 6, "perc": 9, "def": 8, "chg": 7},
+     "weapon_id": "sword", "shield": true, "atlas_row": 8, "gait_fps": 5.0, "ai": "patrol"},
+    {"id": "polovets_arc", "name": "Archer polovts", "color": [210, 170, 90],
+     "stats": {"pv": 6, "vit": 7, "prec": 8, "perc": 12, "def": 3, "chg": 5},
+     "weapon_id": "bow", "shield": false, "atlas_row": 16, "gait_fps": 7.0, "ai": "patrol"}
+  ]
+}

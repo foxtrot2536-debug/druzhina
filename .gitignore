@@ -1,0 +1,12 @@
+# Godot
+.godot/
+.android/
+*.uid
+
+# QA / previews générées
+maps/*_preview*.png
+maps/qa_*.png
+
+# Python
+__pycache__/
+*.pyc

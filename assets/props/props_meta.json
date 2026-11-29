@@ -1,0 +1,51 @@
+{
+ "tree_birch": {
+  "file": "assets/props/tree_birch.png",
+  "w": 61,
+  "h": 99,
+  "anchor_x": 30,
+  "anchor_y": 98
+ },
+ "tree_pine": {
+  "file": "assets/props/tree_pine.png",
+  "w": 51,
+  "h": 109,
+  "anchor_x": 25,
+  "anchor_y": 108
+ },
+ "barrel": {
+  "file": "assets/props/barrel.png",
+  "w": 26,
+  "h": 34,
+  "anchor_x": 13,
+  "anchor_y": 33
+ },
+ "cart": {
+  "file": "assets/props/cart.png",
+  "w": 80,
+  "h": 44,
+  "anchor_x": 32,
+  "anchor_y": 41
+ },
+ "hay": {
+  "file": "assets/props/hay.png",
+  "w": 57,
+  "h": 38,
+  "anchor_x": 28,
+  "anchor_y": 38
+ },
+ "rock": {
+  "file": "assets/props/rock.png",
+  "w": 43,
+  "h": 28,
+  "anchor_x": 21,
+  "anchor_y": 28
+ },
+ "stall": {
+  "file": "assets/props/stall.png",
+  "w": 70,
+  "h": 53,
+  "anchor_x": 34,
+  "anchor_y": 52
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "palisade": {
+  "file": "assets/buildings/palisade.png",
+  "w": 58,
+  "h": 61,
+  "anchor_x": 24,
+  "anchor_y": 80
+ },
+ "izba": {
+  "file": "assets/buildings/izba.png",
+  "w": 129,
+  "h": 111,
+  "anchor_x": 64,
+  "anchor_y": 111
+ },
+ "khorom": {
+  "file": "assets/buildings/khorom.png",
+  "w": 193,
+  "h": 163,
+  "anchor_x": 96,
+  "anchor_y": 163
+ },
+ "church": {
+  "file": "assets/buildings/church.png",
+  "w": 193,
+  "h": 178,
+  "anchor_x": 96,
+  "anchor_y": 178
+ },
+ "tower": {
+  "file": "assets/buildings/tower.png",
+  "w": 129,
+  "h": 166,
+  "anchor_x": 64,
+  "anchor_y": 166
+ },
+ "gate": {
+  "file": "assets/buildings/gate.png",
+  "w": 129,
+  "h": 146,
+  "anchor_x": 96,
+  "anchor_y": 146
+ },
+ "cathedral": {
+  "file": "assets/buildings/cathedral.png",
+  "w": 321,
+  "h": 240,
+  "anchor_x": 160,
+  "anchor_y": 240
+ },
+ "taverne": {
+  "file": "assets/buildings/taverne.png",
+  "w": 161,
+  "h": 137,
+  "anchor_x": 96,
+  "anchor_y": 137
+ }
+}
