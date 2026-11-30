@@ -87,6 +87,7 @@ func has_los(a: Vector2i, b: Vector2i) -> bool:
 		if e2 <= dx:
 			err += dx
 			y0 += sy
+	return true  # inaccessible (boucle infinie ci-dessus), requis par l'analyseur Godot
 
 func reveal_radius(c: Vector2i, r: int) -> void:
 	for yy in range(c.y - r, c.y + r + 1):
