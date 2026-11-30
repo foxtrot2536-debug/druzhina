@@ -74,8 +74,9 @@ static func _nearest_walkable(w: World, t: Vector2i) -> Vector2i:
 # ---------- entrée ----------
 func handle_input(ev: InputEvent, cam: CamRig, enemies: Array) -> void:
 	if ev is InputEventMouseButton:
-		if ev.pressed:
-			match ev.button_index:
+		var mb := ev as InputEventMouseButton
+		if mb.pressed:
+			match mb.button_index:
 				MOUSE_BUTTON_LEFT:
 					dragging = true
 					pan_drag = false
@@ -90,7 +91,7 @@ func handle_input(ev: InputEvent, cam: CamRig, enemies: Array) -> void:
 					cam.zoom_step(-1)
 				MOUSE_BUTTON_WHEEL_DOWN:
 					cam.zoom_step(1)
-		elif ev.button_index == MOUSE_BUTTON_LEFT and dragging and not pan_drag:
+		elif mb.button_index == MOUSE_BUTTON_LEFT and dragging and not pan_drag:
 			var end := main.get_global_mouse_position()
 			if drag_start.distance_to(end) < 8.0:
 				_click_select(end)
@@ -98,18 +99,21 @@ func handle_input(ev: InputEvent, cam: CamRig, enemies: Array) -> void:
 				_rect_select(drag_start, end)
 			dragging = false
 	elif ev is InputEventMouseMotion and dragging and pan_drag:
-		cam.position -= ev.relative / cam.zoom.x
-	elif ev is InputEventKey and ev.pressed and not ev.echo:
-		if ev.keycode >= KEY_1 and ev.keycode <= KEY_4:
-			var i := ev.keycode - KEY_1
-			if i < units.size():
-				select_only(units[i])
-		elif ev.keycode == KEY_TAB:
-			var alive_units := units.filter(func(u): return u.alive())
-			if not alive_units.is_empty():
-				var cur: Unit = selected[0] if not selected.is_empty() else alive_units[0]
-				var i := alive_units.find(cur)
-				select_only(alive_units[(i + 1) % alive_units.size()])
+		var mm := ev as InputEventMouseMotion
+		cam.position -= mm.relative / cam.zoom.x
+	elif ev is InputEventKey:
+		var kev := ev as InputEventKey
+		if kev.pressed and not kev.echo:
+			if kev.keycode >= KEY_1 and kev.keycode <= KEY_4:
+				var i: int = kev.keycode - KEY_1
+				if i < units.size():
+					select_only(units[i])
+			elif kev.keycode == KEY_TAB:
+				var alive_units := units.filter(func(u: Unit) -> bool: return u.alive())
+				if not alive_units.is_empty():
+					var cur: Unit = selected[0] if not selected.is_empty() else alive_units[0]
+					var i: int = alive_units.find(cur)
+					select_only(alive_units[(i + 1) % alive_units.size()])
 
 func _click_select(pos: Vector2) -> void:
 	var best: Unit = null

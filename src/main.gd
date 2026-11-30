@@ -102,14 +102,16 @@ func _on_unit_died(u: Unit) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	squad.handle_input(event, cam, enemies)
-	if event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_SPACE:
-				Engine.time_scale = 0.0 if Engine.time_scale > 0.0 else 1.0
-			KEY_Z:
-				cam.zoom_step(-1)
-			KEY_X:
-				cam.zoom_step(1)
+	if event is InputEventKey:
+		var kev := event as InputEventKey
+		if kev.pressed and not kev.echo:
+			match kev.keycode:
+				KEY_SPACE:
+					Engine.time_scale = 0.0 if Engine.time_scale > 0.0 else 1.0
+				KEY_Z:
+					cam.zoom_step(-1)
+				KEY_X:
+					cam.zoom_step(1)
 	_check_objective()
 
 func _process(_delta: float) -> void:
