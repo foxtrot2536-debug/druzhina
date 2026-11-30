@@ -8,7 +8,7 @@ var selected: Array[Unit] = []
 var world: World
 var main: Node2D
 var dragging := false
-var drag_start := Vector2.ZERO
+var drag_start: Vector2 = Vector2.ZERO
 var pan_drag := false
 
 func setup(p_world: World, p_main: Node2D) -> void:

@@ -13,7 +13,7 @@ var weapon_id := ""
 var weapon: Dictionary = {}
 var hp := 10
 var max_hp := 10
-var tile := Vector2i.ZERO
+var tile: Vector2i = Vector2i.ZERO
 var path_tiles: Array[Vector2i] = []  # renommé : 'path' est réservé par Node
 var dir_idx := 0                 # 0=s 1=sw 2=w 3=nw 4=n 5=ne 6=e 7=se
 var state := "idle"
