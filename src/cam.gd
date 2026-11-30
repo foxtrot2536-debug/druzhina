@@ -5,7 +5,7 @@ extends Camera2D
 
 const ZOOMS := [0.45, 0.9, 1.8]   # Z1 / Z2 / Z3 (perso ~12-16 px à Z1 sur 1280x720)
 var zi := 0
-var map_rect: Rect2 = Rect2.ZERO
+var map_rect: Rect2 = Rect2()  # Rect2 n'a pas de constante ZERO en Godot 4
 
 func setup(bounds: Rect2) -> void:
 	map_rect = bounds
