@@ -33,7 +33,7 @@ class Minimap extends Control:
 			if e.alive() and w.visible_tiles.has(World.key(e.tile)):
 				draw_circle(Vector2(4 + e.tile.x * s + 1.5, 4 + e.tile.y * s + 1.5), 2.5, Color(0.95, 0.25, 0.2))
 
-var main: Node2D
+var main: Main
 var unit_cards: Array = []
 var banner_label: Label
 var banner_t := 0.0
@@ -43,7 +43,7 @@ var sel_stats: Label
 var minimap: Minimap
 var zoom_label: Label
 
-func setup(p_main: Node2D) -> void:
+func setup(p_main: Main) -> void:
 	main = p_main
 	layer = 10
 	_build_bottom_bar()

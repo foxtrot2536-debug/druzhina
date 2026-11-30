@@ -1,3 +1,4 @@
+class_name Main
 extends Node2D
 ## DRUZHINA — prototype P0. Assemble monde + entités (y-sort) + squad + caméra + HUD.
 
