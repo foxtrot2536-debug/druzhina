@@ -42,7 +42,8 @@ func _ready() -> void:
 	var tl := world.tile_to_world(0, 0)
 	var br := world.tile_to_world(world.map["w"], world.map["h"])
 	cam.setup(Rect2(tl, br - tl))
-	cam.position = world.tile_center(world.map["spawns"]["squad"][0])
+	var sp0: Array = world.map["spawns"]["squad"][0]
+	cam.position = world.tile_center(Vector2i(sp0[0], sp0[1]))
 
 	hud = HUD.new()
 	hud.name = "HUD"
