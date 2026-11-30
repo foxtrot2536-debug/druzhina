@@ -217,7 +217,7 @@ func _draw() -> void:
 			mod = Color(1, 1, 1, 0.25)
 		else:
 			return  # hors de vue : non dessiné
-	draw_texture_region(atlas_tex, Rect2(-12, -32, 24, 32), Rect2(sx, sy, 24, 32), mod)
+	draw_texture_rect_region(atlas_tex, Rect2(-12, -32, 24, 32), Rect2(sx, sy, 24, 32), mod)
 	if selected and is_player:
 		var c: Array = cdef["color"]
 		var ring := PackedVector2Array()

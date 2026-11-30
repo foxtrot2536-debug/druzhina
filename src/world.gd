@@ -121,7 +121,7 @@ func _draw() -> void:
 			var sx := (id % 8) * TW
 			var sy := (id / 8) * TH
 			var p := tile_to_world(x, y)
-			draw_texture_region(tiles_tex, Rect2(p, Vector2(TW, TH)), Rect2(sx, sy, TW, TH))
+			draw_texture_rect_region(tiles_tex, Rect2(p, Vector2(TW, TH)), Rect2(sx, sy, TW, TH))
 	# brouillard de guerre (3 états)
 	for y in range(h):
 		for x in range(w):
