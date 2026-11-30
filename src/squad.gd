@@ -27,7 +27,7 @@ static func astar(w: World, from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	var came := {}
 	var g := {World.key(from): 0.0}
 	var closed := {}
-	var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+	var dirs: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 	var guard := 0
 	while not open.is_empty() and guard < 20000:
 		guard += 1
@@ -46,7 +46,7 @@ static func astar(w: World, from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 			return path_out
 		closed[World.key(cur)] = true
 		for d in dirs:
-			var n := cur + d
+			var n: Vector2i = cur + d
 			if not w.is_walkable(n):
 				continue
 			if closed.has(World.key(n)):
@@ -107,7 +107,7 @@ func handle_input(ev: InputEvent, cam: CamRig, enemies: Array) -> void:
 		elif ev.keycode == KEY_TAB:
 			var alive_units := units.filter(func(u): return u.alive())
 			if not alive_units.is_empty():
-				var cur := selected[0] if not selected.is_empty() else alive_units[0]
+				var cur: Unit = selected[0] if not selected.is_empty() else alive_units[0]
 				var i := alive_units.find(cur)
 				select_only(alive_units[(i + 1) % alive_units.size()])
 
@@ -152,7 +152,7 @@ func _order(pos: Vector2, enemies: Array) -> void:
 			tgt = e
 			break
 	var t := world.world_to_tile(pos)
-	var offsets := [Vector2i(0, 0), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1)]
+	var offsets: Array[Vector2i] = [Vector2i(0, 0), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1)]
 	for i in range(selected.size()):
 		var u: Unit = selected[i]
 		if not u.alive():

@@ -198,7 +198,7 @@ func _dir_to(t: Vector2i) -> int:
 func _apply_damage() -> void:
 	if target == null or not target.alive():
 		return
-	var dmg := weapon.get("dmg", 3) + prec() * 0.5 - target.def_total() * 0.5
+	var dmg: float = weapon.get("dmg", 3) + prec() * 0.5 - target.def_total() * 0.5
 	dmg = maxi(1, int(dmg))
 	target.hp -= dmg
 	if target.hp <= 0:
@@ -206,8 +206,8 @@ func _apply_damage() -> void:
 		died.emit(target)
 
 func _draw() -> void:
-	var sx := frame * atlas_meta["stride_x"]
-	var sy := (atlas_row + dir_idx) * atlas_meta["stride_y"]
+	var sx: int = frame * atlas_meta["stride_x"]
+	var sy: int = (atlas_row + dir_idx) * atlas_meta["stride_y"]
 	var mod := Color(1, 1, 1, 1)
 	if not is_player:
 		var k := World.key(tile)

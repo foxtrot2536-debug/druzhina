@@ -130,7 +130,7 @@ func _build_bottom_bar() -> void:
 	for i in range(4):
 		var b := Button.new()
 		b.text = names[i]
-		var s := speeds[i]
+		var s: float = speeds[i]
 		b.pressed.connect(func(): Engine.time_scale = s)
 		shb.add_child(b)
 	sbox.add_child(shb)
