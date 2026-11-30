@@ -38,12 +38,12 @@ static func astar(w: World, from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 		var cur: Vector2i = open[bi][1]
 		open.remove_at(bi)
 		if cur == to:
-			var path: Array[Vector2i] = []
+			var path_out: Array[Vector2i] = []
 			var c := to
 			while c != from:
-				path.push_front(c)
+				path_out.push_front(c)
 				c = came[World.key(c)]
-			return path
+			return path_out
 		closed[World.key(cur)] = true
 		for d in dirs:
 			var n := cur + d
@@ -148,7 +148,7 @@ func _order(pos: Vector2, enemies: Array) -> void:
 		return
 	var tgt: Unit = null
 	for e in enemies:
-		if e.alive() and world.visible.has(World.key(e.tile)) and e.position.distance_to(pos) < 18.0:
+		if e.alive() and world.visible_tiles.has(World.key(e.tile)) and e.position.distance_to(pos) < 18.0:
 			tgt = e
 			break
 	var t := world.world_to_tile(pos)
@@ -165,7 +165,7 @@ func _order(pos: Vector2, enemies: Array) -> void:
 			if not world.is_walkable(dest):
 				dest = t
 			u.target = null
-			u.path = astar(world, u.tile, dest)
+			u.path_tiles = astar(world, u.tile, dest)
 
 # ---------- capacités de squad (P0 simplifiées) ----------
 func cast_ability(i: int) -> void:

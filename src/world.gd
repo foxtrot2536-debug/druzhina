@@ -10,7 +10,7 @@ var map: Dictionary = {}
 var tiles_tex: Texture2D
 var blocked: Dictionary = {}      # "x,y" -> true
 var explored: Dictionary = {}     # mémoire du joueur
-var visible: Dictionary = {}      # actuellement vu
+var visible_tiles: Dictionary = {}  # actuellement vu (renommé : 'visible' est réservé par Node2D)
 var water_frame := 0
 var squad_ref: Squad = null
 var _water_timer: Timer
@@ -93,12 +93,12 @@ func reveal_radius(c: Vector2i, r: int) -> void:
 		for xx in range(c.x - r, c.x + r + 1):
 			var t := Vector2i(xx, yy)
 			if in_bounds(t) and Vector2(t).distance_to(Vector2(c)) <= r and has_los(c, t):
-				visible[key(t)] = true
+				visible_tiles[key(t)] = true
 				explored[key(t)] = true
 	queue_redraw()
 
 func update_visibility() -> void:
-	visible.clear()
+	visible_tiles.clear()
 	if squad_ref == null:
 		return
 	for u in squad_ref.units:
@@ -108,6 +108,8 @@ func update_visibility() -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if map.is_empty():
+		return
 	var w: int = map["w"]
 	var h: int = map["h"]
 	for y in range(h):
@@ -126,7 +128,7 @@ func _draw() -> void:
 			var alpha := 0.0
 			if not explored.has(k):
 				alpha = 0.93
-			elif not visible.has(k):
+			elif not visible_tiles.has(k):
 				alpha = 0.45
 			if alpha > 0.0:
 				var p := tile_to_world(x, y)

@@ -14,7 +14,7 @@ var weapon: Dictionary = {}
 var hp := 10
 var max_hp := 10
 var tile := Vector2i.ZERO
-var path: Array[Vector2i] = []
+var path_tiles: Array[Vector2i] = []  # renommé : 'path' est réservé par Node
 var dir_idx := 0                 # 0=s 1=sw 2=w 3=nw 4=n 5=ne 6=e 7=se
 var state := "idle"
 var frame := 0
@@ -105,12 +105,12 @@ func _process_player(delta: float) -> void:
 		if _in_range(target) and world.has_los(tile, target.tile):
 			state = "attack"
 			dir_idx = _dir_to(target.tile)
-			path.clear()
+			path_tiles.clear()
 		else:
 			repath_t -= delta
 			if repath_t <= 0.0:
 				repath_t = 0.5
-				path = Squad.astar(world, tile, target.tile)
+				path_tiles = Squad.astar(world, tile, target.tile)
 			_move_along(delta)
 	else:
 		_move_along(delta)
@@ -118,7 +118,7 @@ func _process_player(delta: float) -> void:
 func _process_ai(delta: float) -> void:
 	if not alert:
 		for u in squad.units:
-			if u.alive() and world.visible.has(World.key(u.tile)):
+			if u.alive() and world.visible_tiles.has(World.key(u.tile)):
 				if _dist_tiles(u) <= cdef["stats"]["perc"] and world.has_los(tile, u.tile):
 					alert = true
 					break
@@ -126,7 +126,7 @@ func _process_ai(delta: float) -> void:
 		var best: Unit = null
 		var bd := 9999.0
 		for u in squad.units:
-			if not u.alive() or not world.visible.has(World.key(u.tile)):
+			if not u.alive() or not world.visible_tiles.has(World.key(u.tile)):
 				continue
 			var d := _dist_tiles(u)
 			if d < bd and world.has_los(tile, u.tile):
@@ -138,20 +138,20 @@ func _process_ai(delta: float) -> void:
 			target = best
 			if _in_range(best) and world.has_los(tile, best.tile):
 				state = "attack"
-				path.clear()
+				path_tiles.clear()
 				dir_idx = _dir_to(best.tile)
 			else:
 				repath_t -= delta
 				if repath_t <= 0.0:
 					repath_t = 0.6
-					path = Squad.astar(world, tile, best.tile)
+					path_tiles = Squad.astar(world, tile, best.tile)
 				_move_along(delta)
 	else:
 		if patrol.size() > 0:
-			if path.is_empty():
+			if path_tiles.is_empty():
 				var pt: Vector2i = patrol[patrol_i % patrol.size()]
 				if pt != tile:
-					path = Squad.astar(world, tile, pt)
+					path_tiles = Squad.astar(world, tile, pt)
 				else:
 					patrol_i += 1
 			_move_along(delta)
@@ -159,12 +159,12 @@ func _process_ai(delta: float) -> void:
 			state = "idle"
 
 func _move_along(delta: float) -> void:
-	if path.is_empty():
+	if path_tiles.is_empty():
 		if state != "attack":
 			state = "idle"
 		return
 	state = "walk"
-	var next: Vector2i = path[0]
+	var next: Vector2i = path_tiles[0]
 	var tp := world.tile_center(next)
 	var d := tp - position
 	var dist := d.length()
@@ -173,8 +173,8 @@ func _move_along(delta: float) -> void:
 	if dist <= step:
 		position = tp
 		tile = next
-		path.pop_front()
-		if path.is_empty() and state != "attack":
+		path_tiles.pop_front()
+		if path_tiles.is_empty() and state != "attack":
 			state = "idle"
 	else:
 		position += d / dist * step
@@ -211,7 +211,7 @@ func _draw() -> void:
 	var mod := Color(1, 1, 1, 1)
 	if not is_player:
 		var k := World.key(tile)
-		if world.visible.has(k):
+		if world.visible_tiles.has(k):
 			mod = Color(1, 1, 1, 1)
 		elif world.explored.has(k):
 			mod = Color(1, 1, 1, 0.25)
@@ -220,7 +220,11 @@ func _draw() -> void:
 	draw_texture_region(atlas_tex, Rect2(-12, -32, 24, 32), Rect2(sx, sy, 24, 32), mod)
 	if selected and is_player:
 		var c: Array = cdef["color"]
-		draw_arc(Vector2(0, -2), 13.0, 0, TAU, Color(c[0] / 255.0, c[1] / 255.0, c[2] / 255.0, 1), 2.0)
+		var ring := PackedVector2Array()
+		for i in range(33):
+			var a := TAU * float(i) / 32.0
+			ring.append(Vector2(0, -2) + Vector2(cos(a), sin(a)) * 13.0)
+		draw_polyline(ring, Color(c[0] / 255.0, c[1] / 255.0, c[2] / 255.0, 1), 2.0)
 	if hp < max_hp or selected:
 		draw_rect(Rect2(-12, -42, 24, 4), Color(0, 0, 0, 0.7))
 		draw_rect(Rect2(-11, -41, 22.0 * float(hp) / float(max_hp), 2), Color(0.3, 0.9, 0.3, 1))

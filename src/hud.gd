@@ -30,7 +30,7 @@ class Minimap extends Control:
 			if u.alive():
 				draw_circle(Vector2(4 + u.tile.x * s + 1.5, 4 + u.tile.y * s + 1.5), 2.5, Color(0.3, 0.9, 0.3))
 		for e in hud.main.enemies:
-			if e.alive() and w.visible.has(World.key(e.tile)):
+			if e.alive() and w.visible_tiles.has(World.key(e.tile)):
 				draw_circle(Vector2(4 + e.tile.x * s + 1.5, 4 + e.tile.y * s + 1.5), 2.5, Color(0.95, 0.25, 0.2))
 
 var main: Node2D
