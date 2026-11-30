@@ -39,11 +39,18 @@ func _ready() -> void:
 	cam = CamRig.new()
 	cam.name = "Cam"
 	add_child(cam)
-	var tl := world.tile_to_world(0, 0)
-	var br := world.tile_to_world(world.map["w"], world.map["h"])
-	cam.setup(Rect2(tl, br - tl))
+	# bornes correctes de la carte (le coin ouest a des x négatifs en iso !)
+	var mw: int = world.map["w"]
+	var mh: int = world.map["h"]
+	var min_x := world.tile_to_world(0, mh - 1).x - 128
+	var max_x := world.tile_to_world(mw - 1, 0).x + 128
+	var min_y := -420  # marge pour la hauteur des bâtiments
+	var max_y := world.tile_to_world(mw - 1, mh - 1).y + 128
+	cam.setup(Rect2(Vector2(min_x, min_y), Vector2(max_x - min_x, max_y - min_y)))
 	var sp0: Array = world.map["spawns"]["squad"][0]
-	cam.position = world.tile_center(Vector2i(sp0[0], sp0[1]))
+	var spawn_tile := Vector2i(sp0[0], sp0[1])
+	cam.position = world.tile_center(spawn_tile)
+	world.reveal_radius(spawn_tile, 16)  # zone de départ visible malgré le brouillard
 
 	hud = HUD.new()
 	hud.name = "HUD"
